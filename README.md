@@ -1,24 +1,24 @@
 # Did Google searches ever predict Bitcoin? (A replication)
 
-> A 2019 paper found that Google search volume could forecast Bitcoin returns. We reproduced it — and found the effect **disappeared after 2020**. Retail attention stopped moving the price.
+> A 2019 paper found that Google search volume could forecast Bitcoin returns. We reproduced it and found that the effect disappeared after 2020. Retail attention stopped moving the price.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![Jupyter](https://img.shields.io/badge/Jupyter-notebook-F37626?logo=jupyter&logoColor=white)
 ![Method](https://img.shields.io/badge/method-VAR%20%2F%20Granger-6f42c1)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-Nasir et al. (2019, *Financial Innovation*) showed that spikes in Google searches for "Bitcoin" predicted its returns during 2013–2017. This repo replicates that result with a clean, figure-rich Vector Autoregression (VAR) pipeline — then extends it to today. The headline: the predictive link was real for its era, but **market maturation (ETFs, institutions, algos) killed it**.
+Nasir et al. (2019, *Financial Innovation*) showed that spikes in Google searches for "Bitcoin" predicted its returns during 2013–2017. This repo replicates that result with a Vector Autoregression (VAR) pipeline and then extends it to more recent data. The main result is that the predictive link held for its era but no longer appears after 2020, which we attribute to market maturation (ETFs, institutions, algorithmic trading).
 
-## 🔑 Key finding
+## Key finding
 
 | Period | Search → Returns | Interpretation |
 |---|---|---|
-| Pre-COVID (2014–2019) | **Significant** (p < 0.001) | Replicates the original paper |
-| Post-COVID (2020–2025) | **Not significant** (p ≈ 0.94) | The relationship vanished |
+| Pre-COVID (2014–2019) | Significant (p < 0.001) | Replicates the original paper |
+| Post-COVID (2020–2025) | Not significant (p ≈ 0.94) | The relationship vanished |
 
-Bitcoin used to be driven by retail attention; after 2020 it stopped responding to search interest. A finding that only shows up *because* we re-ran an old study on new data.
+Bitcoin used to be driven by retail attention; after 2020 it stopped responding to search interest. This finding only shows up because we re-ran an old study on new data.
 
-## 📊 Figures
+## Figures
 
 <table>
 <tr>
@@ -39,11 +39,11 @@ Bitcoin used to be driven by retail attention; after 2020 it stopped responding 
 </tr>
 </table>
 
-## 🧠 Method
+## Method
 
-Vector Autoregression on weekly Bitcoin returns + Google Trends, with Granger-causality tests, impulse response functions, forecast error variance decomposition, and a pre/post-COVID sub-sample split.
+Vector Autoregression on weekly Bitcoin returns and Google Trends, with Granger-causality tests, impulse response functions, forecast error variance decomposition, and a pre/post-COVID sub-sample split.
 
-## 🚀 Reproduce
+## Reproduce
 
 ```bash
 pip install -r requirements.txt
@@ -53,7 +53,7 @@ python code/download_bitcoin_data.py
 python code/download_google_trends.py
 ```
 
-## 🗂️ Data sources
+## Data sources
 
 | Variable | Source | Period | Frequency |
 |---|---|---|---|
@@ -62,10 +62,10 @@ python code/download_google_trends.py
 
 Full citations (Nasir 2019, Da 2011, Kristoufek 2013, Granger 1969, Sims 1980) are in `references.bib`.
 
-## 📄 License
+## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT, see [LICENSE](./LICENSE).
 
 ---
 
-*Replication study originally for UW CFRM 422A. Research and education only — not financial advice.*
+*Replication study originally for UW CFRM 422A. Research and education only, not financial advice.*

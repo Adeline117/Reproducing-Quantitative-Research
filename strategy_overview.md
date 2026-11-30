@@ -10,16 +10,16 @@ This also ties into market efficiency. If a free, public signal like Google Tren
 
 2.Hypotheses
 
-H1: Search volume predicts returns**
+H1: Search volume predicts returns.
 When Google searches go up this week, returns should be higher next week. This is the main hypothesis. Attention drives prices.
 
-H2: Search volume predicts trading volume**
+H2: Search volume predicts trading volume.
 More searches should also mean more trading activity. People who Google Bitcoin are probably going to trade it.
 
-H3: Returns also drive searches (feedback loop)**
+H3: Returns also drive searches (feedback loop).
 This one goes the other way. When prices spike, people notice and start Googling. So there's probably a two-way relationship here.
 
-H4: The effects persist over time**
+H4: The effects persist over time.
 A shock to search volume shouldn't just disappear immediately. It should have some lasting impact on returns over the following weeks.
 
 3.How I Test Them
