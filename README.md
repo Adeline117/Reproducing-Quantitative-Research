@@ -1,75 +1,71 @@
-# Replication Study: Forecasting Cryptocurrency Returns Using Search Engines
+# Did Google searches ever predict Bitcoin? (A replication)
 
-**Course:** CFRM 422A
-**Original Paper:** Nasir et al. (2019) - *Financial Innovation*
+> A 2019 paper found that Google search volume could forecast Bitcoin returns. We reproduced it — and found the effect **disappeared after 2020**. Retail attention stopped moving the price.
 
----
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![Jupyter](https://img.shields.io/badge/Jupyter-notebook-F37626?logo=jupyter&logoColor=white)
+![Method](https://img.shields.io/badge/method-VAR%20%2F%20Granger-6f42c1)
+![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-## Project Summary
+Nasir et al. (2019, *Financial Innovation*) showed that spikes in Google searches for "Bitcoin" predicted its returns during 2013–2017. This repo replicates that result with a clean, figure-rich Vector Autoregression (VAR) pipeline — then extends it to today. The headline: the predictive link was real for its era, but **market maturation (ETFs, institutions, algos) killed it**.
 
-This project replicates and extends the analysis from Nasir et al. (2019), which investigates whether Google search volume can predict Bitcoin returns. The original paper found significant predictive power during 2013-2017.
-
-**Research Question:** Does Google Trends search data Granger-cause Bitcoin returns?
-
-**Methods Used:**
-- Vector Autoregression (VAR) model
-- Granger causality tests
-- Impulse response functions (IRF)
-- Forecast error variance decomposition (FEVD)
-- Sub-sample analysis (pre/post COVID)
-
-**Key Findings:**
+## 🔑 Key finding
 
 | Period | Search → Returns | Interpretation |
-|--------|------------------|----------------|
-| Pre-COVID (2014-2019) | Significant (p < 0.001) | Replicates original paper |
-| Post-COVID (2020-2025) | NOT significant (p ≈ 0.94) | Relationship disappeared |
+|---|---|---|
+| Pre-COVID (2014–2019) | **Significant** (p < 0.001) | Replicates the original paper |
+| Post-COVID (2020–2025) | **Not significant** (p ≈ 0.94) | The relationship vanished |
 
-**Conclusion:** The original paper's findings were valid for their time period, but the relationship broke down after 2020. Market maturation (institutional investors, ETFs, algorithmic trading) has made Bitcoin less susceptible to retail attention effects.
+Bitcoin used to be driven by retail attention; after 2020 it stopped responding to search interest. A finding that only shows up *because* we re-ran an old study on new data.
 
----
+## 📊 Figures
 
-## Project Structure
+<table>
+<tr>
+<td><img src="./figures/irf_with_ci.png" width="100%"/></td>
+<td><img src="./figures/orth_irf_with_ci.png" width="100%"/></td>
+</tr>
+<tr>
+<td align="center"><em>Impulse response (with CI)</em></td>
+<td align="center"><em>Orthogonalized IRF</em></td>
+</tr>
+<tr>
+<td><img src="./figures/fevd.png" width="100%"/></td>
+<td><img src="./figures/time_series_plots.png" width="100%"/></td>
+</tr>
+<tr>
+<td align="center"><em>Forecast error variance decomposition</em></td>
+<td align="center"><em>Series overview</em></td>
+</tr>
+</table>
 
-```
-main_analysis.ipynb    <- Main analysis notebook (START HERE)
-data/                  <- Bitcoin prices & Google Trends data
-figures/               <- Output plots (IRF, FEVD, correlations)
-code/                  <- Helper scripts for data download
-references.bib         <- BibTeX citations with DOI links
-requirements.txt       <- Python dependencies
-```
+## 🧠 Method
 
----
+Vector Autoregression on weekly Bitcoin returns + Google Trends, with Granger-causality tests, impulse response functions, forecast error variance decomposition, and a pre/post-COVID sub-sample split.
 
-## Quick Start
+## 🚀 Reproduce
 
 ```bash
 pip install -r requirements.txt
-jupyter notebook main_analysis.ipynb
+jupyter notebook main_analysis.ipynb      # start here
+# optional: refresh the raw data
+python code/download_bitcoin_data.py
+python code/download_google_trends.py
 ```
 
----
-
-## Data Sources
+## 🗂️ Data sources
 
 | Variable | Source | Period | Frequency |
-|----------|--------|--------|-----------|
-| Bitcoin Price & Volume | Yahoo Finance (BTC-USD) | 2014-2025 | Weekly |
-| Google Search Volume | Google Trends ("Bitcoin") | 2014-2025 | Weekly |
+|---|---|---|---|
+| Bitcoin price & volume | Yahoo Finance (BTC-USD) | 2014–2025 | Weekly |
+| Google search volume | Google Trends ("Bitcoin") | 2014–2025 | Weekly |
+
+Full citations (Nasir 2019, Da 2011, Kristoufek 2013, Granger 1969, Sims 1980) are in `references.bib`.
+
+## 📄 License
+
+MIT — see [LICENSE](./LICENSE).
 
 ---
 
-## References
-
-1. **Nasir et al. (2019)** - Forecasting cryptocurrency returns and volume using search engines. *Financial Innovation*, 5(2), 1-13. [DOI: 10.1186/s40854-018-0119-8](https://doi.org/10.1186/s40854-018-0119-8)
-
-2. **Da et al. (2011)** - In search of attention. *The Journal of Finance*, 66(5), 1461-1499. [DOI: 10.1111/j.1540-6261.2011.01679.x](https://doi.org/10.1111/j.1540-6261.2011.01679.x)
-
-3. **Kristoufek (2013)** - BitCoin meets Google Trends and Wikipedia. *Scientific Reports*, 3, 3415. [DOI: 10.1038/srep03415](https://doi.org/10.1038/srep03415)
-
-4. **Urquhart (2016)** - The inefficiency of Bitcoin. *Economics Letters*, 148, 80-82. [DOI: 10.1016/j.econlet.2016.09.019](https://doi.org/10.1016/j.econlet.2016.09.019)
-
-5. **Granger (1969)** - Investigating causal relations by econometric models. *Econometrica*, 37(3), 424-438. [DOI: 10.2307/1912791](https://doi.org/10.2307/1912791)
-
-6. **Sims (1980)** - Macroeconomics and reality. *Econometrica*, 48(1), 1-48. [DOI: 10.2307/1912017](https://doi.org/10.2307/1912017)
+*Replication study originally for UW CFRM 422A. Research and education only — not financial advice.*
